@@ -71,4 +71,4 @@ Conventions: metres, radians internally (degrees in scenario files), heading 0 =
 
 ## License
 
-Not yet selected (open decision, see the research log). Until a license is added, all rights are reserved by default.
+[Apache-2.0](LICENSE).

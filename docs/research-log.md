@@ -9,7 +9,7 @@ Rules: every entry states hypotheses *before* results; findings cite the command
 - **Done:** minimal single-robot simulator, error model, noisy pose sensor, open-loop square controller, tests (incl. information-leakage checks), CI.
 - **Verified by tests (not research findings):** the error-free square closes; same seed ⇒ identical traces; sensor noise settings do not alter the realised motion noise; robot never ends a step inside an obstacle.
 - **Limitations:** see README. Collision handling is stop-on-contact only.
-- **Open decision:** open-source license (not yet chosen).
+- **Decision:** licensed under Apache-2.0 (chosen by the researcher; permissive, with an explicit patent grant).
 
 ---
 
