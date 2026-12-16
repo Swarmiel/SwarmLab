@@ -64,6 +64,9 @@ def main(argv: list[str] | None = None) -> None:
     m.add_argument("--seed", type=int, default=None, help="base seed")
     m.add_argument("--plot", metavar="PNG")
     m.set_defaults(fn=_cmd_mc)
+    x = sub.add_parser("explore", help="interactive sliders in the browser (localhost)")
+    x.add_argument("--port", type=int, default=8000)
+    x.set_defaults(fn=lambda a: __import__("swarmlab.explore", fromlist=["serve"]).serve(a.port))
     a = p.parse_args(argv)
     a.fn(a)
 

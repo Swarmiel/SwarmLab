@@ -27,6 +27,14 @@ uv run swarmlab mc  scenarios/exp01/combined.toml -n 300 --plot out/endpoints.pn
 uv run python experiments/exp01_square_error_models.py   # all scenarios, writes results/exp01/
 ```
 
+Interactive exploration (sliders in your browser, standard library only):
+
+```bash
+uv run swarmlab explore      # then open http://localhost:8000
+```
+
+See [docs/guided-session.md](docs/guided-session.md) for a prediction-first protocol.
+
 `out/` and `results/` are git-ignored: they are regenerated from configs + seeds.
 
 ## Architecture
@@ -48,6 +56,7 @@ The central rule is a strict separation of information:
 | `metrics.py` | endpoint error, Monte Carlo, summary statistics | yes (evaluation) |
 | `scenario.py` | TOML → simulator + controller (unknown keys rejected) | – |
 | `viz.py` | plots a `Trace` | read-only |
+| `explore.py` | local browser UI with parameter sliders (calls the same simulator) | evaluation only |
 
 `tests/test_information.py` enforces the rule: strategy modules may not import ground-truth modules (AST check), and the simulator is spied on to confirm controllers receive exactly one `Observation` and nothing else. This reduces the risk of accidental leakage; it is not a proof (a determined strategy could still reach truth via Python introspection).
 
