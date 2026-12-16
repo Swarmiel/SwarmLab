@@ -45,7 +45,9 @@ def test_summarize_ci_contains_mean_and_is_ordered():
 
 def test_cli_run_and_mc_write_plots(tmp_path, capsys):
     sc = next(p for p in SCENARIOS if p.stem == "combined")
-    main(["run", str(sc), "--plot", str(tmp_path / "t.png")])
+    main(["run", str(sc), "--plot", str(tmp_path / "new_dir" / "t.png")])
     main(["mc", str(sc), "-n", "20", "--plot", str(tmp_path / "e.png")])
-    assert (tmp_path / "t.png").stat().st_size > 1000 and (tmp_path / "e.png").stat().st_size > 1000
+    assert (tmp_path / "new_dir" / "t.png").stat().st_size > 1000 and (
+        tmp_path / "e.png"
+    ).stat().st_size > 1000
     assert "position error" in capsys.readouterr().out

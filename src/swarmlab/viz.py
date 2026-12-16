@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import matplotlib
 
@@ -11,6 +12,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
 from .sim import Simulator, Trace  # noqa: E402
+
+
+def _prepare(path: str) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
 
 
 def _draw_world(ax, sim: Simulator) -> None:
@@ -27,6 +32,7 @@ def _draw_world(ax, sim: Simulator) -> None:
 
 
 def plot_trace(tr: Trace, sim: Simulator, path: str, title: str = "") -> None:
+    _prepare(path)
     fig, ax = plt.subplots(figsize=(6, 6))
     _draw_world(ax, sim)
     ax.plot(
@@ -69,6 +75,7 @@ def plot_trace(tr: Trace, sim: Simulator, path: str, title: str = "") -> None:
 
 def plot_endpoints(traces: list[Trace], sim: Simulator, path: str, title: str = "") -> None:
     """Scatter of final positions over many runs, around the expected endpoint."""
+    _prepare(path)
     fig, ax = plt.subplots(figsize=(6, 6))
     exp = traces[0].expected[-1]
     ax.scatter(
