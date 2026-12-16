@@ -1,0 +1,24 @@
+name = "dist_noise"
+description = "Stochastic: move distance noise, std = 2% of distance."
+seed = 0
+
+[world]
+width = 10.0
+height = 10.0
+obstacles = []
+
+[robot]
+radius = 0.2
+start = [2.0, 2.0, 0.0]   # x, y, heading in degrees
+
+[sensor]
+position_std = 0.05
+heading_std_deg = 1.0
+
+[controller]
+type = "square"
+side = 4.0
+laps = 1
+
+[motion_errors]
+dist_noise_rel = 0.02

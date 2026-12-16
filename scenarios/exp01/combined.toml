@@ -1,0 +1,27 @@
+name = "combined"
+description = "Offset + scale + both noises together."
+seed = 0
+
+[world]
+width = 10.0
+height = 10.0
+obstacles = []
+
+[robot]
+radius = 0.2
+start = [2.0, 2.0, 0.0]   # x, y, heading in degrees
+
+[sensor]
+position_std = 0.05
+heading_std_deg = 1.0
+
+[controller]
+type = "square"
+side = 4.0
+laps = 1
+
+[motion_errors]
+dist_scale_bias = 0.02
+turn_offset_deg = 2.0
+dist_noise_rel = 0.02
+turn_noise_std_deg = 2.0

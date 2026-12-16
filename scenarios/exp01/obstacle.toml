@@ -1,0 +1,21 @@
+name = "obstacle"
+description = "Ideal motion but a block sits on the first side: collision handling demo."
+seed = 0
+
+[world]
+width = 10.0
+height = 10.0
+obstacles = [[4.0, 1.0, 5.0, 3.0]]
+
+[robot]
+radius = 0.2
+start = [2.0, 2.0, 0.0]   # x, y, heading in degrees
+
+[sensor]
+position_std = 0.05
+heading_std_deg = 1.0
+
+[controller]
+type = "square"
+side = 4.0
+laps = 1
