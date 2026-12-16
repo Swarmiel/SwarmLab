@@ -1,6 +1,6 @@
 # Guided session: understanding the simulator by experiment
 
-Start the explorer: `uv run swarmlab explore`, then open <http://localhost:8000>.
+Start the explorer: `uv run swarmlab explore`, then open <http://localhost:8000>. Blue dashed = expected path, teal = actual path (ground truth), red dots = Monte Carlo endpoints; ▶ Replay animates between recorded command states.
 
 ## The controls
 
@@ -15,7 +15,7 @@ Start the explorer: `uv run swarmlab explore`, then open <http://localhost:8000>
 | seed | reproducibility | same parameters + same seed = same run, exactly |
 | number of runs | Monte Carlo | how many seeds (`seed`, `seed+1`, …) the aggregate uses |
 
-Blue dashed = expected path (error-free execution of the same commands). Red = actual path. The aggregate (final positions of all runs, mean ± 95% CI, std) stays hidden until you press **Reveal**.
+The expected path is the error-free execution of the same commands. The aggregate (final positions of all runs, mean ± 95% CI, std) stays hidden until you press **Reveal**.
 
 ## Protocol for each step
 
